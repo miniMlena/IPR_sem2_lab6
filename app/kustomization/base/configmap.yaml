@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+data:
+  DB_NAME: shopping_db
+  DB_USER: cool_user
+  DB_PORT: "5432"
+  # DB_HOST будет добавлен через overlay

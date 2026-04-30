@@ -1,0 +1,28 @@
+namespace: shopping-prod
+
+backend:
+  replicaCount: 3
+  database:
+    host: "postgres-0.postgres-headless.shopping-prod.svc.cluster.local"
+    port: "5432"
+    name: "shopping_db"
+    user: "cool_user"
+    # пароль паредается через --set
+    password: ""  
+  resources:
+    requests:
+      memory: "256Mi"
+      cpu: "200m"
+    limits:
+      memory: "512Mi"
+      cpu: "500m"
+
+frontend:
+  replicaCount: 2
+  resources:
+    requests:
+      memory: "128Mi"
+      cpu: "100m"
+    limits:
+      memory: "256Mi"
+      cpu: "200m"

@@ -1,0 +1,24 @@
+replicaCount: 1
+image:
+  repository: postgres
+  tag: 16-alpine
+  pullPolicy: IfNotPresent
+
+storage:
+  size: 1Gi
+  storageClass: ""
+
+database:
+  name: shopping_db
+  user: cool_user
+
+service:
+  port: 5432
+
+resources:
+  requests:
+    memory: "256Mi"
+    cpu: "250m"
+  limits:
+    memory: "512Mi"
+    cpu: "500m"

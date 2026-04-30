@@ -1,0 +1,41 @@
+# Общие настройки
+namespace: shopping-dev
+
+# Настройки backend
+backend:
+  image:
+    repository: minimilena/lab5-shopping-backend
+    tag: latest
+    pullPolicy: IfNotPresent
+  replicaCount: 1
+  port: 3000
+  resources:
+    requests:
+      memory: "128Mi"
+      cpu: "100m"
+    limits:
+      memory: "256Mi"
+      cpu: "200m"
+  # Настройки БД (будут переопределены в окружениях)
+  database:
+    host: "postgres-0.postgres-headless.shopping-dev.svc.cluster.local"
+    port: "5432"
+    name: "shopping_db"
+    user: "cool_user"
+    password: ""  # Должен быть задан через --set или в values-окружения
+
+# Настройки frontend
+frontend:
+  image:
+    repository: minimilena/lab5-shopping-frontend
+    tag: latest
+    pullPolicy: IfNotPresent
+  replicaCount: 1
+  port: 80
+  resources:
+    requests:
+      memory: "64Mi"
+      cpu: "50m"
+    limits:
+      memory: "128Mi"
+      cpu: "100m"

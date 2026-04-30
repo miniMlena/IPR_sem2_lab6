@@ -1,0 +1,6 @@
+namespace: shopping-dev
+storage:
+  size: 2Gi
+database:
+  name: shopping_db
+  user: cool_user

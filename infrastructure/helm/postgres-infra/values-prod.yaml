@@ -1,0 +1,14 @@
+namespace: shopping-prod
+storage:
+  size: 10Gi
+  storageClass: "ssd"
+database:
+  name: shopping_db
+  user: cool_user
+resources:
+  requests:
+    memory: "512Mi"
+    cpu: "500m"
+  limits:
+    memory: "1Gi"
+    cpu: "1"
