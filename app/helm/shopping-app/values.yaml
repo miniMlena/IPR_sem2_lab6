@@ -1,7 +1,5 @@
-# Общие настройки
 namespace: shopping-dev
 
-# Настройки backend
 backend:
   image:
     repository: minimilena/lab5-shopping-backend
@@ -16,15 +14,13 @@ backend:
     limits:
       memory: "256Mi"
       cpu: "200m"
-  # Настройки БД (будут переопределены в окружениях)
   database:
     host: "postgres-0.postgres-headless.shopping-dev.svc.cluster.local"
     port: "5432"
     name: "shopping_db"
     user: "cool_user"
-    password: ""  # Должен быть задан через --set или в values-окружения
+    password: ""  # задан через --set или в values-окружения
 
-# Настройки frontend
 frontend:
   image:
     repository: minimilena/lab5-shopping-frontend

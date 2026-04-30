@@ -1,7 +1,6 @@
 namespace: shopping-prod
 storage:
   size: 10Gi
-  storageClass: "ssd"
 database:
   name: shopping_db
   user: cool_user
